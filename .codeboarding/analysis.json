@@ -1,0 +1,666 @@
+{
+ "metadata":{
+  "generated_at":"2026-12-09T11:54:10.497632+00:00",
+  "source_tree_hash":"87cd487b628b0f5ed1a704fd80ecef0bc9b7944b783ec535a4db67645adca10b",
+  "repo_name":".codeboarding-target",
+  "depth_level":2,
+  "depth_cap":4,
+  "file_coverage_summary":{"total_files":16,"analyzed":13,"not_analyzed":3,"not_analyzed_by_reason":{"other":2,"codeboardingignore":1}},
+  "tree_spec":{
+   "version":5,
+   "scopes":{
+    "root":{
+     "rung":"frontier",
+     "leaf_reason":"",
+     "last_id":3,
+     "rules":[
+      {"id":"1","name":"refunds","origin":"box","prefixes":[["refunds"]],"terms":["refund"]},
+      {"id":"2","name":"Loose files","origin":"loose","fallback_prefixes":[[]]},
+      {"id":"3","name":"payments","origin":"box","prefixes":[["payments"]],"terms":["payment"]}
+     ]
+    },
+    "1":{
+     "rung":"folders",
+     "leaf_reason":"",
+     "last_id":5,
+     "rules":[
+      {"id":"1.1","name":"checkout/","origin":"folders","prefixes":[["checkout"]]},
+      {"id":"1.2","name":"orders/","origin":"folders","prefixes":[["orders"]]},
+      {"id":"1.3","name":"refunds/","origin":"folders","prefixes":[["refunds"]],"guests":[["support"]]},
+      {"id":"1.4","name":"notifications/","origin":"folders","prefixes":[["notifications"]]},
+      {"id":"1.5","name":"storefront/","origin":"folders","prefixes":[["storefront"]],"guests":[["scripts"]]}
+     ]
+    },
+    "2":{
+     "rung":"folders",
+     "leaf_reason":"",
+     "last_id":2,
+     "rules":[
+      {"id":"2.1","name":"finance/","origin":"folders","prefixes":[["finance"]]},
+      {"id":"2.2","name":"files in this folder","origin":"folders","fallback_prefixes":[[]],"guests":[["shared"]]}
+     ]
+    },
+    "3":{"rung":"leaf","leaf_reason":"one part: the files split's second-largest child holds 3 functions","last_id":0,"rules":[]},
+    "1.1":{"rung":"leaf","leaf_reason":"one file","last_id":0,"rules":[]},
+    "1.2":{"rung":"leaf","leaf_reason":"one file","last_id":0,"rules":[]},
+    "1.3":{"rung":"leaf","leaf_reason":"no split has evidence","last_id":0,"rules":[]},
+    "1.4":{"rung":"leaf","leaf_reason":"one file","last_id":0,"rules":[]},
+    "1.5":{"rung":"leaf","leaf_reason":"one file of its own and 1 moved in","last_id":0,"rules":[]},
+    "2.1":{"rung":"leaf","leaf_reason":"one file","last_id":0,"rules":[]},
+    "2.2":{"rung":"leaf","leaf_reason":"one file of its own and 1 moved in","last_id":0,"rules":[]}
+   }
+  },
+  "format_version":"v1"
+ },
+ "description":"This scope coordinates commerce order fulfillment, customer refunds, payment processing, financial reconciliation, and shared monetary calculations across store and administration workflows.",
+ "files":{
+  "checkout/checkout-api.js":{
+   "content_hash":"7309f7ee844696ef",
+   "module_hash":"9b7f5a40aea59b25",
+   "methods":{
+    "checkout.checkout-api.CheckoutApi":[5,23,"CLASS","b3ff58fe81adf5b2","13P77-XbmQqp"],
+    "checkout.checkout-api.CheckoutApi.constructor":[6,10,"CONSTRUCTOR","999a9b42f5464e0f","16CYp5cl5WNw"],
+    "checkout.checkout-api.CheckoutApi.requestRefund":[12,16,"METHOD","d07fa774104afd0a","7VtkmH8MiMIu"],
+    "checkout.checkout-api.CheckoutApi.accountSummary":[18,22,"METHOD","1f2ac27ae8f164f1","IgkB1YYCtzMH"],
+    "checkout.checkout-api.CheckoutApi.accountSummary.orders.filter() callback":[19,19,"FUNCTION","596755a021877551","7NguR0R8fvaI"],
+    "checkout.checkout-api.accountSummary.orders":[19,19,"CLASS","596755a021877551","o99exkwyuHTy"],
+    "checkout.checkout-api.CheckoutApi.accountSummary.cardRefunds.orders.flatMap() callback":[20,20,"FUNCTION","bbe794bf7e10ef38","lD0bnm7z2mcB"],
+    "checkout.checkout-api.accountSummary.cardRefunds":[20,20,"CLASS","bbe794bf7e10ef38","DhxaFeWtcYGc"]
+   }
+  },
+  "notifications/notification-service.js":{
+   "content_hash":"7455b168972373f2",
+   "module_hash":"dca81005461aa55b",
+   "methods":{
+    "notifications.notification-service.NotificationService":[3,16,"CLASS","f6e09f0978a9818c","6PRu9aApfIvB"],
+    "notifications.notification-service.NotificationService.sendRefundReceipt":[6,13,"METHOD","98f0d08f6150f6f2","9Uq2O9iTF9ZP"],
+    "notifications.notification-service.NotificationService.list":[15,15,"METHOD","f0a17716b1659f63","qbzskgrZImfm"],
+    "notifications.notification-service.NotificationService.list.#messages.map() callback":[15,15,"FUNCTION","f0a17716b1659f63","u9npboZq2XJ5"]
+   }
+  },
+  "orders/order-repository.js":{
+   "content_hash":"cc129582085652a9",
+   "module_hash":"e3b0c44298fc1c14",
+   "methods":{
+    "orders.order-repository.OrderRepository":[1,26,"CLASS","cc129582085652a9","YiTfbET84wBk"],
+    "orders.order-repository.OrderRepository.add":[4,7,"METHOD","5b9a813439cfbe8a","YCHHZgMbnLdo"],
+    "orders.order-repository.OrderRepository.get":[9,13,"METHOD","8fffbdf891caa705","uudKr81LZzRy"],
+    "orders.order-repository.OrderRepository.recordRefund":[15,23,"METHOD","3999bcade6c04f04","UkggNmEJQWwW"],
+    "orders.order-repository.OrderRepository.list":[25,25,"METHOD","40ceea69c243bbc8","vKiT2qctR4K1"],
+    "orders.order-repository.OrderRepository.list.map() callback":[25,25,"FUNCTION","40ceea69c243bbc8","6Ixnqjydw8H-"]
+   }
+  },
+  "refunds/refund-policy.js":{
+   "content_hash":"48b13119aa06f601",
+   "module_hash":"8a0d6926bd116b66",
+   "methods":{
+    "refunds.refund-policy.RefundPolicy":[3,9,"CLASS","2dae05730722bcce","stg8TJdk_BWh"],
+    "refunds.refund-policy.RefundPolicy.validate":[4,8,"METHOD","55a9664d92398a3e","e_ZTSWz3C--i"]
+   }
+  },
+  "refunds/refund-service.js":{
+   "content_hash":"74e0696537b8daa7",
+   "module_hash":"2c9824bb8bb27eec",
+   "methods":{
+    "refunds.refund-service.RefundService":[6,32,"CLASS","8e3bdac27a05b91f","2_X87VIGW-nh"],
+    "refunds.refund-service.RefundService.constructor":[9,14,"CONSTRUCTOR","4e2f1af6de7336bf","X0qvpXKqZknH"],
+    "refunds.refund-service.RefundService.issueRefund":[16,31,"METHOD","1d79d9bc883a87a6","7NuPUoSh-8XA"]
+   }
+  },
+  "storefront/account-page.js":{
+   "content_hash":"c3e6842a947af6fa",
+   "module_hash":"be92d00f72de1d44",
+   "methods":{
+    "storefront.account-page.StorefrontAccount":[5,16,"CLASS","c4fb4b46aab84376","Sd6SIL1f3DP6"],
+    "storefront.account-page.StorefrontAccount.constructor":[6,6,"CONSTRUCTOR","78b9e34ee29ae573","uWWgZsl8daF_"],
+    "storefront.account-page.StorefrontAccount.refundOrder":[8,10,"METHOD","f441c297258a4291","HLwXY4sSyLXQ"],
+    "storefront.account-page.StorefrontAccount.renderBalance":[12,15,"METHOD","4abb3037c0ab1cb2","bkxDF2Izc-Uf"]
+   }
+  },
+  "support/refund-console.js":{
+   "content_hash":"2cf121cc8fb017d5",
+   "module_hash":"d32ad2b8f4b37e58",
+   "methods":{
+    "support.refund-console.SupportConsole":[3,9,"CLASS","cbefd088f38bf255","fC5cpUamYE5Z"],
+    "support.refund-console.SupportConsole.constructor":[4,4,"CONSTRUCTOR","e6138e597c2f6887","IXNjk6FwRty-"],
+    "support.refund-console.SupportConsole.issueGoodwillRefund":[6,8,"METHOD","1f7fa262fea45af3","PAOXo3FodL3H"]
+   }
+  },
+  "app.js":{
+   "content_hash":"26b6d48c8d164a85",
+   "module_hash":"72e5e530ea2dc871",
+   "methods":{"app.createCommerce":[12,23,"FUNCTION","86a399fb97745425","W_5zUtMRk1Ej"]}
+  },
+  "finance/reconciliation.js":{
+   "content_hash":"00f221eb1f485cfc",
+   "module_hash":"c74aa36b31ae340f",
+   "methods":{
+    "finance.reconciliation.FinanceExport":[4,16,"CLASS","06605d55a2510c62","GyC07QreZ2uW"],
+    "finance.reconciliation.FinanceExport.constructor":[5,8,"CONSTRUCTOR","b7077802dc4bafc0","j4AafkCPa0DG"],
+    "finance.reconciliation.FinanceExport.reconcile":[10,15,"METHOD","642eeb8ee7c1a399","DAtx7QG0qzf2"],
+    "finance.reconciliation.FinanceExport.reconcile.map() callback":[11,14,"FUNCTION","9120fc17ccd443dc","6-ZfH5Gjmhs5"],
+    "finance.reconciliation.FinanceExport.reconcile.map() callback.cardAmount":[12,12,"CLASS","aeaa62924c67b3bd","33BgpBEJMJGt"],
+    "finance.reconciliation.FinanceExport.reconcile.map() callback.cardAmount.reduce() callback":[12,12,"FUNCTION","aeaa62924c67b3bd","sy43XfuvXtmc"]
+   }
+  },
+  "shared/money.js":{
+   "content_hash":"8405beff368285ed",
+   "module_hash":"e3b0c44298fc1c14",
+   "methods":{
+    "shared.money.assertAmount":[1,5,"FUNCTION","a97d3447c6a4ff16","UXJ1qJxrmGmq"],
+    "shared.money.formatMoney":[7,9,"FUNCTION","1a7f987616d903de","PRQLrIx2dtbg"]
+   }
+  },
+  "payments/card-gateway.js":{
+   "content_hash":"e684b7f275c03ba1",
+   "module_hash":"69ed6e2381621b5b",
+   "methods":{
+    "payments.card-gateway.CardGateway":[4,22,"CLASS","62081860266f1d7c","ZKN5_K04gXFP"],
+    "payments.card-gateway.CardGateway.reverseCharge":[7,19,"METHOD","764f243bdc7cec79","735-7BydBWgO"],
+    "payments.card-gateway.CardGateway.listReversals":[21,21,"METHOD","7a9516ef3a40390c","vInR3giPtBh7"],
+    "payments.card-gateway.CardGateway.listReversals.map() callback":[21,21,"FUNCTION","7a9516ef3a40390c","7da17Se2sHJB"]
+   }
+  },
+  "payments/payment-service.js":{
+   "content_hash":"433e97e3e7c5fc8b",
+   "module_hash":"b2dbe58445ab3835",
+   "methods":{
+    "payments.payment-service.PaymentService":[3,13,"CLASS","8325838752099824","h81ZnIZuFmX6"],
+    "payments.payment-service.PaymentService.constructor":[4,4,"CONSTRUCTOR","436ce2efd5108be7","VN4rWJ21mIyU"],
+    "payments.payment-service.PaymentService.refundOriginalPayment":[6,8,"METHOD","0a8112d86453fdf5","rNblkE--GXVM"],
+    "payments.payment-service.PaymentService.refundsForOrder":[10,12,"METHOD","98e13fcac77674e5","NTpHGNk0YS98"],
+    "payments.payment-service.PaymentService.refundsForOrder.filter() callback":[11,11,"FUNCTION","779e1a92d124424f","hcc0wfZekjYo"]
+   }
+  }
+ },
+ "components":[
+  {
+   "name":"Order and Refund Operations",
+   "component_id":"1",
+   "description":"Handles order management, customer checkout, refund validation and processing, customer notifications, and support workflows.",
+   "key_entities":[
+    {"qualified_name":"refunds.refund-service.RefundService","reference_file":"refunds/refund-service.js","reference_start_line":6,"reference_end_line":32},
+    {"qualified_name":"checkout.checkout-api.CheckoutApi","reference_file":"checkout/checkout-api.js","reference_start_line":5,"reference_end_line":23},
+    {"qualified_name":"orders.order-repository.OrderRepository","reference_file":"orders/order-repository.js","reference_start_line":1,"reference_end_line":26},
+    {"qualified_name":"refunds.refund-policy.RefundPolicy","reference_file":"refunds/refund-policy.js","reference_start_line":3,"reference_end_line":9}
+   ],
+   "source_cluster_ids":["1","3","4","7","8","9","11","12"],
+   "can_expand":true,
+   "components":[
+    {
+     "name":"Checkout Operations Gateway",
+     "component_id":"1.1",
+     "description":"Coordinates customer order summaries and validates refund requests across order and refund services.",
+     "key_entities":[
+      {"qualified_name":"checkout.checkout-api.CheckoutApi","reference_file":"checkout/checkout-api.js","reference_start_line":5,"reference_end_line":23}
+     ],
+     "source_cluster_ids":["1.0"],
+     "can_expand":false,
+     "file_methods":["13P77-XbmQqp","16CYp5cl5WNw","7VtkmH8MiMIu","IgkB1YYCtzMH","7NguR0R8fvaI","o99exkwyuHTy","lD0bnm7z2mcB","DhxaFeWtcYGc"],
+     "components":[],
+     "components_relations":[]
+    },
+    {
+     "name":"Order Data Repository",
+     "component_id":"1.2",
+     "description":"Manages persistent storage and retrieval of customer orders and associated refund records.",
+     "key_entities":[
+      {
+       "qualified_name":"orders.order-repository.OrderRepository",
+       "reference_file":"orders/order-repository.js",
+       "reference_start_line":1,
+       "reference_end_line":26
+      }
+     ],
+     "source_cluster_ids":["1.2"],
+     "can_expand":false,
+     "file_methods":["YiTfbET84wBk","YCHHZgMbnLdo","uudKr81LZzRy","UkggNmEJQWwW","vKiT2qctR4K1","6Ixnqjydw8H-"],
+     "components":[],
+     "components_relations":[]
+    },
+    {
+     "name":"Refund Processing Service",
+     "component_id":"1.3",
+     "description":"Enforces refund policies and coordinates refund execution with notifications and order updates.",
+     "key_entities":[
+      {"qualified_name":"refunds.refund-service.RefundService","reference_file":"refunds/refund-service.js","reference_start_line":6,"reference_end_line":32}
+     ],
+     "source_cluster_ids":["1.3","1.4","1.7"],
+     "can_expand":false,
+     "file_methods":["stg8TJdk_BWh","e_ZTSWz3C--i","2_X87VIGW-nh","X0qvpXKqZknH","7NuPUoSh-8XA","fC5cpUamYE5Z","IXNjk6FwRty-","PAOXo3FodL3H"],
+     "components":[],
+     "components_relations":[]
+    },
+    {
+     "name":"Customer Notification Service",
+     "component_id":"1.4",
+     "description":"Dispatches email and messaging receipts for completed customer refund transactions.",
+     "key_entities":[
+      {
+       "qualified_name":"notifications.notification-service.NotificationService",
+       "reference_file":"notifications/notification-service.js",
+       "reference_start_line":3,
+       "reference_end_line":16
+      }
+     ],
+     "source_cluster_ids":["1.1"],
+     "can_expand":false,
+     "file_methods":["6PRu9aApfIvB","9Uq2O9iTF9ZP","qbzskgrZImfm","u9npboZq2XJ5"],
+     "components":[],
+     "components_relations":[]
+    },
+    {
+     "name":"Storefront Account Interface",
+     "component_id":"1.5",
+     "description":"Provides account views and user-facing order refund actions for the customer storefront.",
+     "key_entities":[
+      {
+       "qualified_name":"storefront.account-page.StorefrontAccount",
+       "reference_file":"storefront/account-page.js",
+       "reference_start_line":5,
+       "reference_end_line":16
+      }
+     ],
+     "source_cluster_ids":["1.5","1.6"],
+     "can_expand":false,
+     "file_methods":["Sd6SIL1f3DP6","uWWgZsl8daF_","HLwXY4sSyLXQ","bkxDF2Izc-Uf"],
+     "components":[],
+     "components_relations":[]
+    }
+   ],
+   "components_relations":[
+    {
+     "relation":"retrieves orders from",
+     "src_name":"Checkout Operations Gateway",
+     "dst_name":"Order Data Repository",
+     "evidence":"",
+     "src_id":"1.1",
+     "dst_id":"1.2",
+     "is_static":true,
+     "key_edges":[["7VtkmH8MiMIu","uudKr81LZzRy","Retrieves orders and order listings for refund validation and account summaries"]]
+    },
+    {
+     "relation":"delegates refund processing to",
+     "src_name":"Checkout Operations Gateway",
+     "dst_name":"Refund Processing Service",
+     "evidence":"",
+     "src_id":"1.1",
+     "dst_id":"1.3",
+     "is_static":true,
+     "key_edges":[["7VtkmH8MiMIu","7NuPUoSh-8XA","Forwards customer refund requests for validation and execution"]]
+    },
+    {
+     "relation":"updates order records in",
+     "src_name":"Refund Processing Service",
+     "dst_name":"Order Data Repository",
+     "evidence":"",
+     "src_id":"1.3",
+     "dst_id":"1.2",
+     "is_static":true,
+     "key_edges":[["7NuPUoSh-8XA","UkggNmEJQWwW","Fetches order details and persists completed refund records"]]
+    },
+    {
+     "relation":"sends refund receipts via",
+     "src_name":"Refund Processing Service",
+     "dst_name":"Customer Notification Service",
+     "evidence":"",
+     "src_id":"1.3",
+     "dst_id":"1.4",
+     "is_static":true,
+     "key_edges":[["7NuPUoSh-8XA","9Uq2O9iTF9ZP","Sends refund receipt notifications upon completing a refund"]]
+    },
+    {
+     "relation":"invokes checkout operations on",
+     "src_name":"Storefront Account Interface",
+     "dst_name":"Checkout Operations Gateway",
+     "evidence":"",
+     "src_id":"1.5",
+     "dst_id":"1.1",
+     "is_static":true,
+     "key_edges":[["HLwXY4sSyLXQ","7VtkmH8MiMIu","Initiates order refunds and loads customer account balance information"]]
+    }
+   ]
+  },
+  {
+   "name":"Application Bootstrap and Reconciliation",
+   "component_id":"2",
+   "description":"Provides application composition, financial discrepancy reconciliation, and shared monetary calculation and formatting helpers.",
+   "key_entities":[
+    {"qualified_name":"app.createCommerce","reference_file":"app.js","reference_start_line":12,"reference_end_line":23},
+    {"qualified_name":"finance.reconciliation.FinanceExport","reference_file":"finance/reconciliation.js","reference_start_line":4,"reference_end_line":16},
+    {"qualified_name":"shared.money.assertAmount","reference_file":"shared/money.js","reference_start_line":1,"reference_end_line":5},
+    {"qualified_name":"shared.money.formatMoney","reference_file":"shared/money.js","reference_start_line":7,"reference_end_line":9}
+   ],
+   "source_cluster_ids":["0","2","10"],
+   "can_expand":true,
+   "components":[
+    {
+     "name":"Financial Reconciliation Export",
+     "component_id":"2.1",
+     "description":"Reconciles recorded order refunds against payment gateway card transactions to identify discrepancy amounts.",
+     "key_entities":[
+      {"qualified_name":"finance.reconciliation.FinanceExport","reference_file":"finance/reconciliation.js","reference_start_line":4,"reference_end_line":16},
+      {
+       "qualified_name":"finance.reconciliation.FinanceExport.reconcile",
+       "reference_file":"finance/reconciliation.js",
+       "reference_start_line":10,
+       "reference_end_line":15
+      }
+     ],
+     "source_cluster_ids":["2.1"],
+     "can_expand":false,
+     "file_methods":["GyC07QreZ2uW","j4AafkCPa0DG","DAtx7QG0qzf2","6-ZfH5Gjmhs5","33BgpBEJMJGt","sy43XfuvXtmc"],
+     "components":[],
+     "components_relations":[]
+    },
+    {
+     "name":"Commerce Application Setup",
+     "component_id":"2.2",
+     "description":"Wires together domain services for the commerce platform and provides shared currency utilities.",
+     "key_entities":[
+      {"qualified_name":"app.createCommerce","reference_file":"app.js","reference_start_line":12,"reference_end_line":23},
+      {"qualified_name":"shared.money.assertAmount","reference_file":"shared/money.js","reference_start_line":1,"reference_end_line":5},
+      {"qualified_name":"shared.money.formatMoney","reference_file":"shared/money.js","reference_start_line":7,"reference_end_line":9}
+     ],
+     "source_cluster_ids":["2.0","2.2"],
+     "can_expand":false,
+     "file_methods":["W_5zUtMRk1Ej","UXJ1qJxrmGmq","PRQLrIx2dtbg"],
+     "components":[],
+     "components_relations":[]
+    }
+   ],
+   "components_relations":[
+    {
+     "relation":"instantiates reconciliation export",
+     "src_name":"Commerce Application Setup",
+     "dst_name":"Financial Reconciliation Export",
+     "evidence":"",
+     "src_id":"2.2",
+     "dst_id":"2.1",
+     "is_static":true,
+     "key_edges":[["W_5zUtMRk1Ej","GyC07QreZ2uW","Instantiates FinanceExport with order and payment dependencies during commerce environment creation."]]
+    }
+   ]
+  },
+  {
+   "name":"Payment Processing Services",
+   "component_id":"3",
+   "description":"Executes payment transactions, card chargebacks, and refund payment reversals against card gateways.",
+   "key_entities":[
+    {
+     "qualified_name":"payments.payment-service.PaymentService",
+     "reference_file":"payments/payment-service.js",
+     "reference_start_line":3,
+     "reference_end_line":13
+    },
+    {"qualified_name":"payments.card-gateway.CardGateway","reference_file":"payments/card-gateway.js","reference_start_line":4,"reference_end_line":22}
+   ],
+   "source_cluster_ids":["5","6"],
+   "can_expand":false,
+   "file_methods":["ZKN5_K04gXFP","735-7BydBWgO","vInR3giPtBh7","7da17Se2sHJB","h81ZnIZuFmX6","VN4rWJ21mIyU","rNblkE--GXVM","NTpHGNk0YS98","hcc0wfZekjYo"],
+   "components":[],
+   "components_relations":[]
+  }
+ ],
+ "components_relations":[
+  {
+   "relation":"retrieves orders from",
+   "src_name":"Checkout Operations Gateway",
+   "dst_name":"Order Data Repository",
+   "evidence":"",
+   "src_id":"1.1",
+   "dst_id":"1.2",
+   "is_static":true,
+   "key_edges":[["7VtkmH8MiMIu","uudKr81LZzRy","Retrieves orders and order listings for refund validation and account summaries"]]
+  },
+  {
+   "relation":"delegates refund processing to",
+   "src_name":"Checkout Operations Gateway",
+   "dst_name":"Refund Processing Service",
+   "evidence":"",
+   "src_id":"1.1",
+   "dst_id":"1.3",
+   "is_static":true,
+   "key_edges":[["7VtkmH8MiMIu","7NuPUoSh-8XA","Forwards customer refund requests for validation and execution"]]
+  },
+  {
+   "relation":"delegates payment transactions",
+   "src_name":"Checkout Operations Gateway",
+   "dst_name":"Payment Processing Services",
+   "evidence":"",
+   "src_id":"1.1",
+   "dst_id":"3",
+   "is_static":true,
+   "key_edges":[["IgkB1YYCtzMH","NTpHGNk0YS98","Delegates original payment refunds and queries order refunds during checkout summaries"]]
+  },
+  {
+   "relation":"updates order records in",
+   "src_name":"Refund Processing Service",
+   "dst_name":"Order Data Repository",
+   "evidence":"",
+   "src_id":"1.3",
+   "dst_id":"1.2",
+   "is_static":true,
+   "key_edges":[["7NuPUoSh-8XA","UkggNmEJQWwW","Fetches order details and persists completed refund records"]]
+  },
+  {
+   "relation":"sends refund receipts via",
+   "src_name":"Refund Processing Service",
+   "dst_name":"Customer Notification Service",
+   "evidence":"",
+   "src_id":"1.3",
+   "dst_id":"1.4",
+   "is_static":true,
+   "key_edges":[["7NuPUoSh-8XA","9Uq2O9iTF9ZP","Sends refund receipt notifications upon completing a refund"]]
+  },
+  {
+   "relation":"uses monetary utilities",
+   "src_name":"Refund Processing Service",
+   "dst_name":"Commerce Application Setup",
+   "evidence":"",
+   "src_id":"1.3",
+   "dst_id":"2.2",
+   "is_static":true,
+   "key_edges":[["e_ZTSWz3C--i","UXJ1qJxrmGmq","Validates refund request amounts using shared money assertion"]]
+  },
+  {
+   "relation":"delegates payment transactions",
+   "src_name":"Refund Processing Service",
+   "dst_name":"Payment Processing Services",
+   "evidence":"",
+   "src_id":"1.3",
+   "dst_id":"3",
+   "is_static":true,
+   "key_edges":[["X0qvpXKqZknH","h81ZnIZuFmX6","Injects payment service into refund workflows"]]
+  },
+  {
+   "relation":"uses monetary utilities",
+   "src_name":"Customer Notification Service",
+   "dst_name":"Commerce Application Setup",
+   "evidence":"",
+   "src_id":"1.4",
+   "dst_id":"2.2",
+   "is_static":true,
+   "key_edges":[["9Uq2O9iTF9ZP","PRQLrIx2dtbg","Formats monetary amounts for receipt notifications and validates policy amounts"]]
+  },
+  {
+   "relation":"invokes checkout operations on",
+   "src_name":"Storefront Account Interface",
+   "dst_name":"Checkout Operations Gateway",
+   "evidence":"",
+   "src_id":"1.5",
+   "dst_id":"1.1",
+   "is_static":true,
+   "key_edges":[["HLwXY4sSyLXQ","7VtkmH8MiMIu","Initiates order refunds and loads customer account balance information"]]
+  },
+  {
+   "relation":"uses monetary utilities",
+   "src_name":"Storefront Account Interface",
+   "dst_name":"Commerce Application Setup",
+   "evidence":"",
+   "src_id":"1.5",
+   "dst_id":"2.2",
+   "is_static":true,
+   "key_edges":[]
+  },
+  {
+   "relation":"instantiates and reconciles orders",
+   "src_name":"Financial Reconciliation Export",
+   "dst_name":"Order Data Repository",
+   "evidence":"",
+   "src_id":"2.1",
+   "dst_id":"1.2",
+   "is_static":true,
+   "key_edges":[]
+  },
+  {
+   "relation":"initializes and audits payments",
+   "src_name":"Financial Reconciliation Export",
+   "dst_name":"Payment Processing Services",
+   "evidence":"",
+   "src_id":"2.1",
+   "dst_id":"3",
+   "is_static":true,
+   "key_edges":[["j4AafkCPa0DG","h81ZnIZuFmX6","Injects payment service into financial export for refund reconciliation"]]
+  },
+  {
+   "relation":"instantiates and reconciles orders",
+   "src_name":"Commerce Application Setup",
+   "dst_name":"Checkout Operations Gateway",
+   "evidence":"",
+   "src_id":"2.2",
+   "dst_id":"1.1",
+   "is_static":true,
+   "key_edges":[["W_5zUtMRk1Ej","13P77-XbmQqp","Bootstraps checkout, notification, order, and refund service components"]]
+  },
+  {
+   "relation":"instantiates and reconciles orders",
+   "src_name":"Commerce Application Setup",
+   "dst_name":"Order Data Repository",
+   "evidence":"",
+   "src_id":"2.2",
+   "dst_id":"1.2",
+   "is_static":true,
+   "key_edges":[["W_5zUtMRk1Ej","YiTfbET84wBk","Instantiates order repository for store initialization and reconciliation"]]
+  },
+  {
+   "relation":"instantiates and reconciles orders",
+   "src_name":"Commerce Application Setup",
+   "dst_name":"Refund Processing Service",
+   "evidence":"",
+   "src_id":"2.2",
+   "dst_id":"1.3",
+   "is_static":true,
+   "key_edges":[]
+  },
+  {
+   "relation":"instantiates and reconciles orders",
+   "src_name":"Commerce Application Setup",
+   "dst_name":"Customer Notification Service",
+   "evidence":"",
+   "src_id":"2.2",
+   "dst_id":"1.4",
+   "is_static":true,
+   "key_edges":[]
+  },
+  {
+   "relation":"instantiates and reconciles orders",
+   "src_name":"Commerce Application Setup",
+   "dst_name":"Storefront Account Interface",
+   "evidence":"",
+   "src_id":"2.2",
+   "dst_id":"1.5",
+   "is_static":true,
+   "key_edges":[]
+  },
+  {
+   "relation":"instantiates reconciliation export",
+   "src_name":"Commerce Application Setup",
+   "dst_name":"Financial Reconciliation Export",
+   "evidence":"",
+   "src_id":"2.2",
+   "dst_id":"2.1",
+   "is_static":true,
+   "key_edges":[["W_5zUtMRk1Ej","GyC07QreZ2uW","Instantiates FinanceExport with order and payment dependencies during commerce environment creation."]]
+  },
+  {
+   "relation":"initializes and audits payments",
+   "src_name":"Commerce Application Setup",
+   "dst_name":"Payment Processing Services",
+   "evidence":"",
+   "src_id":"2.2",
+   "dst_id":"3",
+   "is_static":true,
+   "key_edges":[["W_5zUtMRk1Ej","h81ZnIZuFmX6","Wires payment service and card gateway during application initialization"]]
+  },
+  {
+   "relation":"validates monetary amounts",
+   "src_name":"Payment Processing Services",
+   "dst_name":"Commerce Application Setup",
+   "evidence":"",
+   "src_id":"3",
+   "dst_id":"2.2",
+   "is_static":true,
+   "key_edges":[["735-7BydBWgO","UXJ1qJxrmGmq","Validates amounts before reversing card charges"]]
+  }
+ ],
+ "edges":[
+  ["W_5zUtMRk1Ej","13P77-XbmQqp",[[18,24]]],
+  ["W_5zUtMRk1Ej","16CYp5cl5WNw",[[18,24]]],
+  ["W_5zUtMRk1Ej","GyC07QreZ2uW",[[21,23]]],
+  ["W_5zUtMRk1Ej","j4AafkCPa0DG",[[21,23]]],
+  ["W_5zUtMRk1Ej","6PRu9aApfIvB",[[16,29]]],
+  ["W_5zUtMRk1Ej","YiTfbET84wBk",[[13,22]]],
+  ["W_5zUtMRk1Ej","ZKN5_K04gXFP",[[14,27]]],
+  ["W_5zUtMRk1Ej","h81ZnIZuFmX6",[[15,24]]],
+  ["W_5zUtMRk1Ej","VN4rWJ21mIyU",[[15,24]]],
+  ["W_5zUtMRk1Ej","stg8TJdk_BWh",[[17,59]]],
+  ["W_5zUtMRk1Ej","2_X87VIGW-nh",[[17,23]]],
+  ["W_5zUtMRk1Ej","X0qvpXKqZknH",[[17,23]]],
+  ["W_5zUtMRk1Ej","Sd6SIL1f3DP6",[[19,26]]],
+  ["W_5zUtMRk1Ej","uWWgZsl8daF_",[[19,26]]],
+  ["W_5zUtMRk1Ej","fC5cpUamYE5Z",[[20,23]]],
+  ["W_5zUtMRk1Ej","IXNjk6FwRty-",[[20,23]]],
+  ["IgkB1YYCtzMH","YiTfbET84wBk",[[19,32]]],
+  ["IgkB1YYCtzMH","vKiT2qctR4K1",[[19,32]]],
+  ["IgkB1YYCtzMH","h81ZnIZuFmX6",[[20,63]]],
+  ["IgkB1YYCtzMH","NTpHGNk0YS98",[[20,63]]],
+  ["16CYp5cl5WNw","YiTfbET84wBk",[[6,28]]],
+  ["16CYp5cl5WNw","h81ZnIZuFmX6",[[6,93]]],
+  ["16CYp5cl5WNw","VN4rWJ21mIyU",[[6,93]]],
+  ["16CYp5cl5WNw","2_X87VIGW-nh",[[6,61]]],
+  ["16CYp5cl5WNw","X0qvpXKqZknH",[[6,61]]],
+  ["7VtkmH8MiMIu","YiTfbET84wBk",[[13,31]]],
+  ["7VtkmH8MiMIu","uudKr81LZzRy",[[13,31]]],
+  ["7VtkmH8MiMIu","2_X87VIGW-nh",[[15,25]]],
+  ["7VtkmH8MiMIu","7NuPUoSh-8XA",[[15,25]]],
+  ["j4AafkCPa0DG","YiTfbET84wBk",[[5,28]]],
+  ["j4AafkCPa0DG","h81ZnIZuFmX6",[[5,62]]],
+  ["j4AafkCPa0DG","VN4rWJ21mIyU",[[5,62]]],
+  ["DAtx7QG0qzf2","YiTfbET84wBk",[[11,24]]],
+  ["DAtx7QG0qzf2","vKiT2qctR4K1",[[11,24]]],
+  ["DAtx7QG0qzf2","h81ZnIZuFmX6",[[12,40]]],
+  ["DAtx7QG0qzf2","NTpHGNk0YS98",[[12,40]]],
+  ["9Uq2O9iTF9ZP","PRQLrIx2dtbg",[[10,16]]],
+  ["735-7BydBWgO","UXJ1qJxrmGmq",[[8,5]]],
+  ["e_ZTSWz3C--i","UXJ1qJxrmGmq",[[5,5]]],
+  ["X0qvpXKqZknH","6PRu9aApfIvB",[[9,129]]],
+  ["X0qvpXKqZknH","YiTfbET84wBk",[[9,28]]],
+  ["X0qvpXKqZknH","h81ZnIZuFmX6",[[9,62]]],
+  ["X0qvpXKqZknH","VN4rWJ21mIyU",[[9,62]]],
+  ["7NuPUoSh-8XA","6PRu9aApfIvB",[[28,24]]],
+  ["7NuPUoSh-8XA","9Uq2O9iTF9ZP",[[28,24]]],
+  ["7NuPUoSh-8XA","YiTfbET84wBk",[[23,31],[27,17]]],
+  ["7NuPUoSh-8XA","uudKr81LZzRy",[[23,31]]],
+  ["7NuPUoSh-8XA","UkggNmEJQWwW",[[27,17]]],
+  ["7NuPUoSh-8XA","h81ZnIZuFmX6",[[25,41]]],
+  ["7NuPUoSh-8XA","rNblkE--GXVM",[[25,41]]],
+  ["uWWgZsl8daF_","13P77-XbmQqp",[[6,30]]],
+  ["uWWgZsl8daF_","16CYp5cl5WNw",[[6,30]]],
+  ["HLwXY4sSyLXQ","13P77-XbmQqp",[[9,26]]],
+  ["HLwXY4sSyLXQ","7VtkmH8MiMIu",[[9,26]]],
+  ["bkxDF2Izc-Uf","13P77-XbmQqp",[[13,35]]],
+  ["bkxDF2Izc-Uf","IgkB1YYCtzMH",[[13,35]]],
+  ["bkxDF2Izc-Uf","PRQLrIx2dtbg",[[14,29]]]
+ ]
+}
