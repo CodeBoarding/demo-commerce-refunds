@@ -9,6 +9,10 @@ export class StorefrontAccount {
     return this.checkout.requestRefund(customerId, { orderId, amount, requestId });
   }
 
+  refundPostingStatus(customerId, orderId, refundId) {
+    return this.checkout.refundPostingStatus(customerId, orderId, refundId);
+  }
+
   renderBalance(customerId, currency = 'EUR') {
     const summary = this.checkout.accountSummary(customerId);
     return `Store credit: ${formatMoney(summary.storeCredit, currency)}`;
